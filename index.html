@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="HCP360 医药决策智能体">
+<meta property="og:description" content="健康通数据产品 · 诺和诺德GLP-1精准营销赋能平台">
+<title>HCP360 · 健康通</title>
+<style>
+:root{
+  --tl:#007B8A;--tll:#00B4A6;--tld:#E0F4F6;
+  --nv:#0A2342;--am:#F59E0B;--amd:#FEF3C7;
+  --rd:#E24B4A;--gn:#059669;--gnd:#D1FAE5;
+  --t1:#1A2B3C;--t2:#5B7085;--t3:#94A3B8;
+  --bg:#F0F5F7;--cd:#FFFFFF;--bd:#D1E5EB;
+  --stb:env(safe-area-inset-top,44px);
+  --sbb:env(safe-area-inset-bottom,34px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0A2342;font-family:'Noto Sans SC',system-ui,sans-serif}
+#root{width:100%;height:100%;display:flex;flex-direction:column;background:var(--bg);max-width:430px;margin:0 auto;position:relative;overflow:hidden}
+.sb{height:var(--stb);min-height:44px;background:var(--nv);flex-shrink:0;display:flex;align-items:flex-end;padding:0 16px 6px}
+.sb-lbl{font-size:11px;font-weight:500;color:rgba(255,255,255,0.65);letter-spacing:.06em;display:flex;align-items:center;gap:5px}
+.sb-dot{width:5px;height:5px;border-radius:50%;background:var(--tll)}
+.tnav{background:var(--nv);padding:10px 16px 14px;flex-shrink:0}
+.tnav-inner{display:flex;align-items:center;justify-content:space-between}
+.pttl{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.psub{font-size:12px;color:rgba(255,255,255,.45);margin-top:2px}
+.tact{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;border:none}
+.sc{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:14px 14px 0}
+.sc::-webkit-scrollbar{display:none}
+.bn{background:var(--cd);border-top:.5px solid var(--bd);padding-bottom:var(--sbb);flex-shrink:0;display:flex}
+.bi{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px 6px;border:none;background:none;color:var(--t3);font-size:10px;font-family:inherit}
+.bi.on{color:var(--tl)}
+.bico{width:22px;height:22px}
+.bi.on .bico path,.bi.on .bico rect,.bi.on .bico circle,.bi.on .bico polyline,.bi.on .bico line,.bi.on .bico polygon{stroke:var(--tl)}
+.card{background:var(--cd);border-radius:16px;padding:14px;margin-bottom:12px;border:.5px solid var(--bd)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ct{font-size:13px;font-weight:500;color:var(--t1)}
+.cl{font-size:11px;color:var(--tl)}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mc{background:var(--cd);border-radius:14px;padding:12px 14px;border:.5px solid var(--bd)}
+.ml{font-size:11px;color:var(--t2);margin-bottom:4px}
+.mv{font-size:24px;font-weight:700;color:var(--t1);letter-spacing:-.03em;font-family:'DM Mono','Courier New',monospace}
+.ms{font-size:11px;margin-top:2px}
+.up{color:var(--gn)}.dn{color:var(--rd)}.nu{color:var(--t3)}
+.bdg{display:inline-flex;align-items:center;font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px}
+.ba{background:var(--tld);color:var(--tl)}
+.bb{background:var(--amd);color:#92400E}
+.bc{background:#F1F5F9;color:#64748B}
+.bg{background:var(--gnd);color:var(--gn)}
+.bn2{background:#F1F5F9;color:var(--t2)}
+.br{width:.5px;height:100%;border-left:.5px solid var(--bd)}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.blbl{font-size:11px;color:var(--t2);width:72px;flex-shrink:0;text-align:right}
+.btrk{flex:1;height:18px;background:#F0F5F7;border-radius:4px;overflow:hidden}
+.bfil{height:100%;border-radius:4px;display:flex;align-items:center;padding:0 7px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bnum{font-size:10px;font-weight:500;color:#fff;font-family:'DM Mono',monospace}
+.hr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:.5px solid #F0F5F7}
+.hr:last-child{border-bottom:none}
+.hn{flex:1;font-size:12px;color:var(--t1);line-height:1.3}
+.hp{width:80px;height:6px;background:#F0F5F7;border-radius:3px;overflow:hidden;flex-shrink:0}
+.hf{height:100%;border-radius:3px}
+.hv{font-size:11px;color:var(--t2);width:32px;text-align:right;flex-shrink:0;font-family:'DM Mono',monospace}
+.dc{background:var(--cd);border-radius:14px;padding:12px;margin-bottom:10px;border:.5px solid var(--bd)}
+.dc:active{transform:scale(.98);background:#F8FCFD}
+.dt{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dav{width:38px;height:38px;border-radius:50%;background:var(--tld);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--tl);flex-shrink:0}
+.dn2{font-size:14px;font-weight:500;color:var(--t1)}
+.dr{font-size:11px;color:var(--t2);margin-top:1px}
+.dtg{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tg{font-size:10px;padding:2px 7px;border-radius:20px;background:#F0F5F7;color:var(--t2);border:.5px solid var(--bd)}
+.fi{margin-bottom:8px}
+.fr{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.fl{font-size:11px;color:var(--t2);width:68px;flex-shrink:0}
+.ft{flex:1;height:26px;background:#F0F5F7;border-radius:6px;overflow:hidden}
+.ff{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 8px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.fv{font-size:11px;font-weight:500;color:#fff;font-family:'DM Mono',monospace}
+.frt{font-size:10px;color:var(--t3);text-align:right}
+.sr{margin-bottom:14px}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.sl{font-size:12px;color:var(--t2)}
+.sv{font-size:14px;font-weight:500;color:var(--tl);font-family:'DM Mono',monospace}
+input[type=range]{width:100%;height:4px;border-radius:2px;-webkit-appearance:none;background:var(--bd);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--tl);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.pb{background:#F8FCFD;border-radius:12px;padding:12px;margin-top:12px;border:.5px solid var(--tld)}
+.pr{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:.5px solid #EBF5F7}
+.pr:last-child{border-bottom:none;padding-top:8px;margin-top:2px}
+.pk{font-size:12px;color:var(--t2)}
+.pv{font-size:13px;font-weight:500;color:var(--t1);font-family:'DM Mono',monospace}
+.ptot .pk{font-weight:500;color:var(--t1)}
+.ptot .pv{font-size:18px;color:var(--tl)}
+.nc{background:var(--cd);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;border:.5px solid var(--bd)}
+.ni{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+.nu2{background:var(--tld);color:var(--tl)}
+.nw{background:var(--amd);color:#92400E}
+.nif{background:#F1F5F9;color:var(--t2)}
+.ntt{font-size:13px;font-weight:500;color:var(--t1);margin-bottom:3px}
+.nb{font-size:11px;color:var(--t2);line-height:1.5}
+.cw{display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.bu{max-width:86%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.55}
+.bu-u{background:var(--tl);color:#fff;align-self:flex-end;border-radius:16px 16px 4px 16px}
+.bu-a{background:var(--cd);color:var(--t1);align-self:flex-start;border-radius:16px 16px 16px 4px;border:.5px solid var(--bd)}
+.tdots{display:flex;gap:4px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--tl);animation:blink 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.cb{background:var(--cd);border-top:.5px solid var(--bd);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-shrink:0}
+.ci{flex:1;padding:8px 12px;border:.5px solid var(--bd);border-radius:20px;font-size:13px;background:#F8FCFD;color:var(--t1);outline:none;font-family:inherit}
+.ci:focus{border-color:var(--tl);background:#fff}
+.sndb{width:36px;height:36px;border-radius:50%;background:var(--tl);border:none;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chips{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;font-size:11px;padding:5px 11px;border:.5px solid var(--bd);border-radius:20px;background:var(--cd);color:var(--t2);font-family:inherit;white-space:nowrap}
+.chip:active{background:var(--tld);color:var(--tl);border-color:var(--tl)}
+.tabs{display:flex;gap:0;background:#F0F5F7;border-radius:10px;padding:3px;margin-bottom:14px}
+.tab{flex:1;text-align:center;font-size:12px;padding:6px 4px;border-radius:8px;color:var(--t2);font-family:inherit;border:none;background:none}
+.tab.on{background:var(--cd);color:var(--tl);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ntc{background:#EFF9FA;border-left:3px solid var(--tl);border-radius:0 10px 10px 0;padding:9px 11px;margin-bottom:12px;font-size:11px;color:var(--t2);line-height:1.5}
+.ec{background:var(--cd);border-radius:14px;padding:14px;margin-bottom:10px;border:.5px solid var(--bd);display:flex;gap:12px;align-items:center}
+.ec:active{background:#F8FCFD;transform:scale(.98)}
+.eav{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.en{font-size:14px;font-weight:500;color:var(--t1);margin-bottom:2px}
+.es{font-size:11px;color:var(--t2)}
+.mo{position:absolute;inset:0;background:rgba(10,35,66,.6);z-index:100;display:flex;align-items:flex-end}
+.mb{background:var(--cd);border-radius:24px 24px 0 0;padding:20px 16px;padding-bottom:calc(20px + var(--sbb));width:100%;max-height:80vh;overflow-y:auto}
+.mh{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 16px}
+.mtt{font-size:16px;font-weight:600;color:var(--t1);margin-bottom:12px}
+.mbody{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:16px}
+.mbtns{display:flex;gap:8px}
+.bp{flex:1;background:var(--tl);color:#fff;border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:500;font-family:inherit}
+.bs{padding:12px 16px;border:.5px solid var(--bd);border-radius:12px;background:none;font-size:13px;color:var(--t2);font-family:inherit}
+.fsel{width:100%;padding:9px 12px;border:.5px solid var(--bd);border-radius:10px;background:#F8FCFD;color:var(--t1);font-size:13px;font-family:inherit;outline:none;margin-bottom:10px;-webkit-appearance:none}
+.fsel:focus{border-color:var(--tl);background:#fff}
+.fta{width:100%;padding:9px 12px;border:.5px solid var(--bd);border-radius:10px;background:#F8FCFD;color:var(--t1);font-size:13px;font-family:inherit;outline:none;resize:none;height:80px;margin-bottom:12px}
+.fta:focus{border-color:var(--tl);background:#fff}
+.flbl{font-size:12px;color:var(--t2);margin-bottom:5px}
+.page{display:none}.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.page.on .card,.page.on .mc,.page.on .dc,.page.on .nc{animation:fadeUp .22s ease both}
+.page.on .card:nth-child(2),.page.on .mc:nth-child(2),.page.on .dc:nth-child(2),.page.on .nc:nth-child(2){animation-delay:.05s}
+.page.on .card:nth-child(3),.page.on .mc:nth-child(3),.page.on .dc:nth-child(3),.page.on .nc:nth-child(3){animation-delay:.1s}
+.page.on .card:nth-child(4),.page.on .dc:nth-child(4){animation-delay:.15s}
+#toast{position:absolute;bottom:calc(80px + var(--sbb));left:50%;transform:translateX(-50%);background:var(--nv);color:#fff;font-size:12px;padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:200}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="sb"><div class="sb-lbl"><div class="sb-dot"></div>健康通 HCP360 · 诺和诺德 GLP-1</div></div>
+<div class="tnav"><div class="tnav-inner"><div><div class="pttl" id="pttl">看板总览</div><div class="psub" id="psub">北区 · 2025 Q1</div></div><button class="tact" onclick="toast2('长按页面可分享至微信')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"><circle cx="4" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12" cy="8" r="1"/></svg></button></div></div>
+
+<div class="sc" id="sc">
+<!-- HOME -->
+<div id="p-home" class="page on">
+<div class="mg">
+<div class="mc"><div class="ml">负责医院</div><div class="mv">5</div><div class="ms nu">2达标·3待追</div></div>
+<div class="mc"><div class="ml">A级高潜医生</div><div class="mv">18</div><div class="ms up">↑3 vs Q4</div></div>
+<div class="mc"><div class="ml">GLP-1渗透率</div><div class="mv">9%</div><div class="ms up">↑1.2pp</div></div>
+<div class="mc"><div class="ml">新患者增长</div><div class="mv">+12%</div><div class="ms up">高于均值</div></div>
+</div>
+<div class="card">
+<div class="ch"><span class="ct">科室竞品份额</span><span class="bdg bn2">内分泌科</span></div>
+<div class="brow"><span class="blbl">司美格鲁肽</span><div class="btrk"><div class="bfil" style="width:33%;background:#007B8A"><span class="bnum">33%</span></div></div></div>
+<div class="brow"><span class="blbl">替尔泊肽</span><div class="btrk"><div class="bfil" style="width:25%;background:#2D9CDB"><span class="bnum">25%</span></div></div></div>
+<div class="brow"><span class="blbl">利拉鲁肽</span><div class="btrk"><div class="bfil" style="width:22%;background:#56CCF2"><span class="bnum">22%</span></div></div></div>
+<div class="brow"><span class="blbl">玛仕度肽</span><div class="btrk"><div class="bfil" style="width:20%;background:#BDBDBD"><span class="bnum">20%</span></div></div></div>
+</div>
+<div class="card">
+<div class="ch"><span class="ct">医院达标进度</span><span class="cl" onclick="goPage('doctors')">查看详情</span></div>
+<div class="hr"><span class="hn">北京协和医院·内分泌</span><div class="hp"><div class="hf" style="width:72%;background:#E24B4A"></div></div><span class="hv">72%</span></div>
+<div class="hr"><span class="hn">北京301医院</span><div class="hp"><div class="hf" style="width:100%;background:#007B8A"></div></div><span class="bdg bg" style="font-size:9px">达标</span></div>
+<div class="hr"><span class="hn">北大医院·心内科</span><div class="hp"><div class="hf" style="width:58%;background:#F59E0B"></div></div><span class="hv">58%</span></div>
+<div class="hr"><span class="hn">天坛医院·减重门诊</span><div class="hp"><div class="hf" style="width:45%;background:#E24B4A"></div></div><span class="hv">45%</span></div>
+<div class="hr"><span class="hn">宣武医院</span><div class="hp"><div class="hf" style="width:88%;background:#007B8A"></div></div><span class="hv">88%</span></div>
+</div>
+<div class="card">
+<div class="ch"><span class="ct">今日 NBA 行动</span><span class="cl" onclick="goPage('nba')">全部</span></div>
+<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><div class="ni nu2">!</div><div><div class="ntt">张明辉主任 — 本周必访</div><div class="nb">A级高潜·观念认可待处方·携带双效真实世界数据</div></div></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><div class="ni nw">→</div><div><div class="ntt">协和科室达标落后12pp</div><div class="nb">替尔泊肽份额上升·申请本周科室会议</div></div></div>
+</div>
+</div>
+
+<!-- QUERY -->
+<div id="p-query" class="page">
+<div class="card">
+<div class="ct" style="margin-bottom:10px">查询条件</div>
+<div class="flbl">治疗领域</div>
+<select class="fsel" id="tasel" onchange="rfunnel()"><option value="g">GLP-1 / 肥胖症</option><option value="d">2型糖尿病</option><option value="o">肺癌（非小细胞）</option><option value="r">罕见病（地中海贫血）</option></select>
+<div class="flbl">地区维度</div>
+<select class="fsel"><option>全国</option><option>华北区</option><option>华东区</option><option>北京市</option><option>上海市</option><option>广东省</option></select>
+<div class="flbl">医院等级</div>
+<select class="fsel"><option>全部等级</option><option>三级甲等</option><option>三级乙等</option><option>二级甲等</option><option>CHC/基层</option></select>
+<button class="bp" style="width:100%;border-radius:12px;padding:11px" onclick="rfunnel()">查询数据</button>
+</div>
+<div class="card">
+<div class="ch"><span class="ct" id="fttl">GLP-1 患者潜力漏斗</span><button class="chip" style="font-size:10px;padding:4px 9px" onclick="toast2('Excel 模型已生成')">↓ Excel</button></div>
+<div id="fviz"></div>
+<div style="font-size:10px;color:var(--t3);margin-top:8px">数据来源：HPI 1.78万家医院 · UN人口模型 · 健康通医保数据库</div>
+</div>
+</div>
+
+<!-- DOCTORS -->
+<div id="p-doctors" class="page">
+<div class="ntc">以下为诊疗潜力区间估算（非处方量），基于职称×科室Norm值模型，符合合规要求。</div>
+<div class="tabs"><button class="tab on" onclick="stab('da',this)">全部(16)</button><button class="tab" onclick="stab('db',this)">A级(3)</button><button class="tab" onclick="stab('dc2',this)">B级(5)</button></div>
+<div id="da">
+<div class="dc" onclick="odoc('张明辉','主任医师','内分泌代谢科','A','疗效优先','月诊估算 280-320 人','未建立诺和盈优先处方习惯，但对GLP-1机制认可，近期有患者处方后自购院外。\n建议：重点强调体重控制+糖化双效数据，引用SUSTAIN-6心血管结局。')">
+<div class="dt"><div class="dav">张</div><div><div class="dn2">张明辉 <span class="bdg ba">A级</span></div><div class="dr">主任医师·内分泌代谢科</div></div></div>
+<div class="dtg"><span class="tg">月诊:280-320人</span><span class="tg">疗效优先</span><span class="tg">NPS↑</span></div>
+</div>
+<div class="dc" onclick="odoc('李雪华','副主任医师','内分泌代谢科','A','积极处方','月诊估算 180-220 人','已建立GLP-1优先习惯，本季度NBRx增长明显。\n建议：推动患者持续用药，提供院外购药渠道，提升DOT时长。')">
+<div class="dt"><div class="dav">李</div><div><div class="dn2">李雪华 <span class="bdg ba">A级</span></div><div class="dr">副主任医师·内分泌代谢科</div></div></div>
+<div class="dtg"><span class="tg">月诊:180-220人</span><span class="tg">积极处方</span><span class="tg">DOT↑</span></div>
+</div>
+<div class="dc" onclick="odoc('王国强','主任医师','心血管代谢科','B','安全性关注','月诊估算 120-150 人','对GLP-1副作用有顾虑，倾向先用其他方案。\n建议：提供真实世界安全性数据，邀请参加安全性专项研讨会。')">
+<div class="dt"><div class="dav" style="background:var(--amd);color:#92400E">王</div><div><div class="dn2">王国强 <span class="bdg bb">B级</span></div><div class="dr">主任医师·心血管代谢科</div></div></div>
+<div class="dtg"><span class="tg">月诊:120-150人</span><span class="tg">安全性顾虑</span></div>
+</div>
+<div class="dc" onclick="odoc('陈欢欢','主治医师','糖尿病专科','B','扩展中','月诊估算 90-120 人','已开出少量GLP-1处方，处方深度不足。\n建议：提供主治医师级别话术材料，强调患者依从性优势。')">
+<div class="dt"><div class="dav" style="background:var(--amd);color:#92400E">陈</div><div><div class="dn2">陈欢欢 <span class="bdg bb">B级</span></div><div class="dr">主治医师·糖尿病专科</div></div></div>
+<div class="dtg"><span class="tg">月诊:90-120人</span><span class="tg">扩展中</span></div>
+</div>
+</div>
+<div id="db" style="display:none"><div class="card" style="text-align:center;color:var(--t2);font-size:13px;padding:20px">A级医生 3 人，点击「全部」查看列表</div></div>
+<div id="dc2" style="display:none"><div class="card" style="text-align:center;color:var(--t2);font-size:13px;padding:20px">B级医生 5 人，点击「全部」查看列表</div></div>
+</div>
+
+<!-- PREDICT -->
+<div id="p-predict" class="page">
+<div class="card">
+<div class="ct" style="margin-bottom:14px">调整预测参数</div>
+<div class="sr"><div class="sh"><span class="sl">目标适应症患病率</span><span class="sv" id="sv1">8%</span></div><input type="range" min="1" max="20" value="8" step="1" id="s1" oninput="upred()"></div>
+<div class="sr"><div class="sh"><span class="sl">就诊率</span><span class="sv" id="sv2">45%</span></div><input type="range" min="10" max="80" value="45" step="1" id="s2" oninput="upred()"></div>
+<div class="sr"><div class="sh"><span class="sl">GLP-1治疗率</span><span class="sv" id="sv3">18%</span></div><input type="range" min="5" max="40" value="18" step="1" id="s3" oninput="upred()"></div>
+<div class="sr"><div class="sh"><span class="sl">目标市场份额</span><span class="sv" id="sv4">33%</span></div><input type="range" min="5" max="60" value="33" step="1" id="s4" oninput="upred()"></div>
+<div class="sr"><div class="sh"><span class="sl">销售覆盖医院数</span><span class="sv" id="sv5">1200</span></div><input type="range" min="200" max="3000" value="1200" step="100" id="s5" oninput="upred()"></div>
+</div>
+<div class="card">
+<div class="ch"><span class="ct">预测结果（全国）</span><button class="chip" style="font-size:10px;padding:4px 9px" onclick="toast2('Excel 预测模型已生成')">↓ 下载</button></div>
+<div class="pb">
+<div class="pr"><span class="pk">目标人群（成年肥胖）</span><span class="pv" id="pp1">3.00亿</span></div>
+<div class="pr"><span class="pk">有就诊意愿患者</span><span class="pv" id="pp2">1.35亿</span></div>
+<div class="pr"><span class="pk">GLP-1适合治疗</span><span class="pv" id="pp3">2430万</span></div>
+<div class="pr"><span class="pk">覆盖医院可触达</span><span class="pv" id="pp4">660万</span></div>
+<div class="pr ptot"><span class="pk">诺和盈目标患者/年</span><span class="pv" id="pp5">218万</span></div>
+</div>
+<div style="font-size:10px;color:var(--t3);margin-top:8px">HPI · UN人口模型 · 医保数据库 · 文献流调综合推算</div>
+</div>
+</div>
+
+<!-- NBA -->
+<div id="p-nba" class="page">
+<div class="tabs"><button class="tab on" onclick="stab2('n1',this)">紧急(2)</button><button class="tab" onclick="stab2('n2',this)">本周(5)</button><button class="tab" onclick="stab2('n3',this)">资源优化</button></div>
+<div id="n1">
+<div class="nc"><div class="ni nu2">!</div><div><div class="ntt">张明辉主任 — 本周必访</div><div class="nb">A级最高潜力·月诊280-320人·观念认可未处方<br>携带体重+糖化双效真实世界数据，引用SUSTAIN-6</div></div></div>
+<div class="nc"><div class="ni nu2">!</div><div><div class="ntt">协和医院科室紧急跟进</div><div class="nb">达标率72%·比目标低12pp·替尔泊肽份额上升3pp<br>申请科室会议，重新确认首选处方策略</div></div></div>
+</div>
+<div id="n2" style="display:none">
+<div class="nc"><div class="ni nw">→</div><div><div class="ntt">李雪华 — 推动 DOT 延长</div><div class="nb">已建立处方习惯，但院外续药3个月后部分流失<br>提供患者随访工具，提醒询问院外购药</div></div></div>
+<div class="nc"><div class="ni nw">→</div><div><div class="ntt">天坛减重门诊 — 建立首次覆盖</div><div class="nb">GLP-1渗透率仅45%·患者潜力高于均值<br>本周联系门诊负责人，申请产品介绍机会</div></div></div>
+<div class="nc"><div class="ni nif">i</div><div><div class="ntt">王国强 — 安全性观念培育</div><div class="nb">B级潜力·主要障碍为GLP-1安全性顾虑<br>邀请参加安全性专项研讨，提供真实世界数据</div></div></div>
+</div>
+<div id="n3" style="display:none">
+<div class="card">
+<div class="ct" style="margin-bottom:12px">资源重分配建议</div>
+<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px"><div class="ni" style="background:var(--amd);color:#92400E">↓</div><div><div class="ntt">减少：宣武医院 C 级医生拜访</div><div class="nb">4名C级医生拜访频次过高·释放约8次/月资源</div></div></div>
+<div style="display:flex;gap:10px;align-items:flex-start"><div class="ni nu2">↑</div><div><div class="ntt">增加：天坛减重门诊覆盖</div><div class="nb">当前未纳入覆盖计划·月GLP-1候选患者约60-80人</div></div></div>
+</div>
+</div>
+</div>
+
+<!-- CHAT -->
+<div id="p-chat" class="page">
+<div class="chips">
+<div class="chip" onclick="sendq('全国GLP-1患者量？')">全国患者量</div>
+<div class="chip" onclick="sendq('减重门诊份额情况？')">减重份额</div>
+<div class="chip" onclick="sendq('分省潜力TOP5？')">分省排名</div>
+<div class="chip" onclick="sendq('医保谈判患者量测算？')">医保测算</div>
+<div class="chip" onclick="sendq('替尔泊肽为何份额上升？')">竞品分析</div>
+</div>
+<div class="card" style="padding-bottom:10px">
+<div class="cw" id="ca"><div class="bu bu-a">您好！我是 HCP360 数据智能助手，可查询疾病患者潜力、分析竞品格局、计算市场规模，请直接提问。</div></div>
+</div>
+</div>
+
+<!-- EXPERT -->
+<div id="p-expert" class="page">
+<div class="ntc">所有专家访问均匿名处理，不披露姓名和机构。每次约20-30分钟，结果48小时内反馈。</div>
+<div class="ec" onclick="oexp('内分泌科专家','GLP-1处方习惯·治疗路径·患者依从性')">
+<div class="eav" style="background:var(--tld)">🩺</div>
+<div style="flex:1"><div class="en">内分泌科专家</div><div class="es">GLP-1 · 糖尿病 · 肥胖</div></div>
+<span class="bdg bg">可预约</span>
+</div>
+<div class="ec" onclick="oexp('心内科专家','GLP-1心血管保护·适应症重叠·处方习惯')">
+<div class="eav" style="background:var(--amd)">❤️</div>
+<div style="flex:1"><div class="en">心内科专家</div><div class="es">心血管代谢 · ASCVD</div></div>
+<span class="bdg bg">可预约</span>
+</div>
+<div class="ec" onclick="oexp('减重门诊专家','肥胖治疗路径·GLP-1产品定位·患者群体特征')">
+<div class="eav" style="background:#E0F4F6">⚕️</div>
+<div style="flex:1"><div class="en">减重门诊专家</div><div class="es">肥胖症 · 体重管理</div></div>
+<span class="bdg bb">3天内可约</span>
+</div>
+<div class="ec" onclick="oexp('快速调研（24h）','1-2天获得医生群体反馈·替代传统2-3个月调研')">
+<div class="eav" style="background:#D1FAE5">⚡</div>
+<div style="flex:1"><div class="en">快速调研服务</div><div class="es">医生Panel · 1-2天出结果</div></div>
+<span class="bdg bg">当日可启动</span>
+</div>
+</div>
+
+<div style="height:16px"></div>
+</div><!-- /scroll -->
+
+<!-- CHAT BAR -->
+<div class="cb" id="chatbar" style="display:none">
+<input type="text" class="ci" id="cin" placeholder="输入问题…" onkeydown="if(event.key==='Enter'){schat();this.blur()}">
+<button class="sndb" onclick="schat()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><line x1="14" y1="2" x2="2" y2="8"/><line x1="14" y1="2" x2="6" y2="14"/><line x1="6" y1="14" x2="2" y2="8"/></svg></button>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bn">
+<button class="bi on" id="b-home" onclick="goPage('home')"><svg class="bico" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="10" width="7" height="9" rx="1"/><rect x="12" y="3" width="7" height="16" rx="1"/></svg>总览</button>
+<button class="bi" id="b-query" onclick="goPage('query')"><svg class="bico" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="6"/><line x1="14.5" y1="14.5" x2="19" y2="19"/></svg>查询</button>
+<button class="bi" id="b-predict" onclick="goPage('predict')"><svg class="bico" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="3,17 8,11 12,13 19,5"/><line x1="19" y1="5" x2="19" y2="10"/><line x1="19" y1="5" x2="14" y2="5"/></svg>预测</button>
+<button class="bi" id="b-nba" onclick="goPage('nba')"><svg class="bico" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11,2 13.5,8 20,8.5 15,13 17,19.5 11,16 5,19.5 7,13 2,8.5 8.5,8"/></svg>行动</button>
+<button class="bi" id="b-chat" onclick="goPage('chat')"><svg class="bico" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 13c0 1.5-1 2.5-2.5 2.5H7L3 19V5.5C3 4 4 3 5.5 3h10c1.5 0 2.5 1 2.5 2.5V13z"/></svg>问答</button>
+<button class="bi" id="b-expert" onclick="goPage('expert')"><svg class="bico" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="7" r="3.5"/><path d="M2 18c0-4 12-4 12 0"/><circle cx="17" cy="10" r="2.5"/><line x1="17" y1="13" x2="17" y2="19"/><line x1="14" y1="16" x2="20" y2="16"/></svg>专家</button>
+</div>
+
+<!-- MODAL -->
+<div class="mo" id="modal" style="display:none" onclick="cmodal(event)">
+<div class="mb" onclick="event.stopPropagation()">
+<div class="mh"></div>
+<div id="mcontent"></div>
+</div>
+</div>
+
+<div id="toast"></div>
+</div>
+
+<script>
+var pinfo={home:{t:'看板总览',s:'北区 · 2025 Q1'},query:{t:'疾病数据查询',s:'HPI 1.78万+ 医院 · 300+ 疾病'},predict:{t:'市场预测模型',s:'参数可调 · Excel 自动导出'},nba:{t:'NBA 行动建议',s:'Next Best Action · 智能生成'},chat:{t:'AI 智能问答',s:'自然语言 · 数据实时检索'},expert:{t:'专家连接',s:'匿名访问 · 48h 反馈'},doctors:{t:'医生潜力画像',s:'HPI + PPI + 处方观念'}};
+
+function goPage(id){
+  ['home','query','predict','nba','chat','expert','doctors'].forEach(function(k){
+    var p=document.getElementById('p-'+k),b=document.getElementById('b-'+k);
+    if(p){p.classList.toggle('on',k===id);}
+    if(b){b.classList.toggle('on',k===id);}
+  });
+  var info=pinfo[id]||{t:'',s:''};
+  document.getElementById('pttl').textContent=info.t;
+  document.getElementById('psub').textContent=info.s;
+  document.getElementById('chatbar').style.display=id==='chat'?'flex':'none';
+  document.getElementById('sc').scrollTop=0;
+  if(id==='query')rfunnel();
+}
+
+function stab(id,btn){
+  ['da','db','dc2'].forEach(function(k){var el=document.getElementById(k);if(el)el.style.display=k===id?'block':'none';});
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
+  btn.classList.add('on');
+}
+
+function stab2(id,btn){
+  ['n1','n2','n3'].forEach(function(k){var el=document.getElementById(k);if(el)el.style.display=k===id?'block':'none';});
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
+  btn.classList.add('on');
+}
+
+var fdb={
+  g:{t:'GLP-1/肥胖症',rows:[{l:'患病人群',v:'3.0亿',w:100,c:'#007B8A',r:'患病率~21%'},{l:'就诊人群',v:'1.35亿',w:78,c:'#2D9CDB',r:'就诊率45%'},{l:'诊断肥胖',v:'6800万',w:56,c:'#56CCF2',r:'诊断率50%'},{l:'GLP-1候选',v:'2430万',w:35,c:'#27AE60',r:'治疗率36%'},{l:'院内触达',v:'660万',w:18,c:'#F59E0B',r:'覆盖率27%'}]},
+  d:{t:'2型糖尿病',rows:[{l:'患病人群',v:'1.41亿',w:100,c:'#007B8A',r:'患病率~10%'},{l:'就诊人群',v:'8460万',w:80,c:'#2D9CDB',r:'就诊率60%'},{l:'确诊糖尿病',v:'5640万',w:58,c:'#56CCF2',r:'诊断率67%'},{l:'需药物治疗',v:'4500万',w:40,c:'#27AE60',r:'治疗率80%'},{l:'院内触达',v:'1800万',w:22,c:'#F59E0B',r:'覆盖率40%'}]},
+  o:{t:'非小细胞肺癌',rows:[{l:'年发病',v:'82万',w:100,c:'#007B8A',r:'年发病率'},{l:'就医诊断',v:'73万',w:89,c:'#2D9CDB',r:'就诊率89%'},{l:'病理确诊',v:'68万',w:78,c:'#56CCF2',r:'确诊率93%'},{l:'系统治疗',v:'55万',w:60,c:'#27AE60',r:'治疗率81%'},{l:'三甲覆盖',v:'38万',w:42,c:'#F59E0B',r:'三甲率69%'}]},
+  r:{t:'地中海贫血',rows:[{l:'携带者',v:'3000万',w:100,c:'#007B8A',r:'携带率~2%'},{l:'中重型',v:'30万',w:40,c:'#2D9CDB',r:'中重型1‰'},{l:'确诊患者',v:'18万',w:26,c:'#56CCF2',r:'诊断率60%'},{l:'需输血治疗',v:'8万',w:16,c:'#27AE60',r:'重型44%'},{l:'三甲覆盖',v:'5万',w:10,c:'#F59E0B',r:'覆盖率63%'}]}
+};
+
+function rfunnel(){
+  var ta=document.getElementById('tasel').value;
+  var d=fdb[ta];
+  document.getElementById('fttl').textContent=d.t+' · 患者潜力漏斗';
+  var h='';
+  d.rows.forEach(function(r){h+='<div class="fi"><div class="fr"><span class="fl">'+r.l+'</span><div class="ft"><div class="ff" style="width:'+r.w+'%;background:'+r.c+'"><span class="fv">'+r.v+'</span></div></div></div><div style="text-align:right;padding-right:2px"><span class="frt">'+r.r+'</span></div></div>';});
+  document.getElementById('fviz').innerHTML=h;
+}
+rfunnel();
+
+function upred(){
+  var p=+document.getElementById('s1').value,v=+document.getElementById('s2').value/100,t=+document.getElementById('s3').value/100,sh=+document.getElementById('s4').value/100,hc=+document.getElementById('s5').value;
+  document.getElementById('sv1').textContent=p+'%';
+  document.getElementById('sv2').textContent=Math.round(v*100)+'%';
+  document.getElementById('sv3').textContent=Math.round(t*100)+'%';
+  document.getElementById('sv4').textContent=Math.round(sh*100)+'%';
+  document.getElementById('sv5').textContent=hc;
+  var base=1400000000*0.18;
+  var p1=base*p/100,p2=p1*v,p3=p2*t,p4=p3*(hc/5000),p5=p4*sh;
+  function fmt(n){if(n>=100000000)return(Math.round(n/10000000*10)/10)+'亿';if(n>=10000000)return Math.round(n/1000000)+'千万';return Math.round(n/10000)+'万';}
+  ['pp1','pp2','pp3','pp4','pp5'].forEach(function(id,i){document.getElementById(id).textContent=fmt([p1,p2,p3,p4,p5][i]);});
+}
+
+var cdb={
+  'GLP':'根据 HPI + UN人口模型综合推算：\n• 成年超重/肥胖人群：约 3.0 亿\n• 有就诊意愿：约 1.35 亿\n• GLP-1适合治疗：约 2430 万\n• 院内当前可触达：约 660 万/年\n\n院外药店渠道另有约 120 万患者，可通过 MID 跨渠道追踪。',
+  '减重':'基于 RWE 样本医院数据（约 300 家三甲）：\n• GLP-1整体渗透率：12%（高于内分泌科 9%）\n• 司美格鲁肽：33%，目前领先\n• 替尔泊肽：近两月升至 25%，需关注\n• 减重门诊 DOT 均值比内分泌科延长 2.3 个月\n\n减重门诊是诺和盈战略重心，建议加速覆盖。',
+  '分省':'GLP-1内分泌科患者潜力 TOP5 省份：\n\n1. 广东省 — 肥胖率高 + 医院密度大\n2. 山东省 — 人口基数大，饮食相关肥胖率高\n3. 河南省 — 农村就诊率近3年显著上升\n4. 四川省 — 成都三甲密集，转化率高\n5. 北京市 — 三甲覆盖最全，处方转化率最高',
+  '医保':'医保谈判患者量标准框架：\n\n患病率 → 就诊率 → 诊断率 → 治疗率 → 实际用药人数\n\n健康通数据支撑：\n• 患病率：国内流调 + UN数据交叉验证\n• 就诊/诊断率：HPI院内实证（误差 <15%）\n• 治疗率：医保数据库用药人数反推\n• 费用负担：MID全链路用药旅程数据',
+  '替尔':'RWE数据分析，替尔泊肽份额上升主因：\n\n1. 近期 KOL 学术会议大量引用双受体数据\n2. 主治医师倾向对 BMI>35 患者使用「更强效」选项\n3. 定价感知调整，患者自费比较中竞争力提升\n\n建议：连接内分泌科匿名专家进一步验证，或启动快速调研（1-2天出结果）。'
+};
+
+function sendq(q){document.getElementById('cin').value=q;schat();}
+
+function schat(){
+  var inp=document.getElementById('cin'),q=inp.value.trim();
+  if(!q)return;
+  var ca=document.getElementById('ca');
+  ca.innerHTML+='<div class="bu bu-u">'+q+'</div>';
+  var tid='t'+Date.now();
+  ca.innerHTML+='<div class="bu bu-a" id="'+tid+'"><div class="tdots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>';
+  inp.value='';
+  var card=ca.closest('.card');
+  if(card)card.scrollTop=9999;
+  var resp=null;
+  Object.keys(cdb).forEach(function(k){if(q.indexOf(k)>-1)resp=cdb[k];});
+  if(!resp)resp='根据 HPI 数据库分析您的问题：\n\n当前已检索相关疾病领域数据。建议在「查询」模块选择对应治疗领域查看完整漏斗；如需临床解读，可通过「专家连接」快速访问匿名专家。\n\n如需完整分析报告，可前往「预测」模块生成 Excel 预测模型。';
+  setTimeout(function(){
+    var tp=document.getElementById(tid);
+    if(tp)tp.innerHTML=resp.replace(/\n/g,'<br>');
+    if(card)card.scrollTop=9999;
+  },1100);
+}
+
+function odoc(name,role,dept,grade,mindset,vol,sug){
+  var gmap={A:'ba',B:'bb',C:'bc'};
+  var h='<div class="mtt">'+name+'</div>';
+  h+='<div style="display:flex;gap:6px;margin-bottom:12px"><span class="bdg '+gmap[grade]+'">'+grade+'级</span><span class="bdg bn2">'+role+'</span><span class="bdg bn2">'+dept+'</span></div>';
+  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">';
+  h+='<div class="mc" style="padding:10px"><div class="ml">接诊估算</div><div style="font-size:13px;font-weight:500;color:var(--t1)">'+vol+'</div></div>';
+  h+='<div class="mc" style="padding:10px"><div class="ml">处方观念</div><div style="font-size:13px;font-weight:500;color:var(--tl)">'+mindset+'</div></div>';
+  h+='</div>';
+  h+='<div style="background:#F8FCFD;border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--t2);line-height:1.6;border-left:3px solid var(--tl)">'+sug.replace(/\n/g,'<br>')+'</div>';
+  h+='<div class="mbtns"><button class="bp" onclick="cmodal();toast2(\'拜访话术已生成，查看 AI 问答页面\')">生成拜访话术</button><button class="bs" onclick="cmodal()">关闭</button></div>';
+  document.getElementById('mcontent').innerHTML=h;
+  document.getElementById('modal').style.display='flex';
+}
+
+function oexp(type,topics){
+  var h='<div class="mtt">预约：'+type+'</div>';
+  h+='<div class="mbody">建议访谈主题：'+topics+'</div>';
+  h+='<div class="flbl">访谈问题（可编辑）</div>';
+  h+='<textarea class="fta" id="eta">希望了解：'+topics+'</textarea>';
+  h+='<div class="flbl">期望时间</div>';
+  h+='<select class="fsel"><option>48小时内</option><option>本周内</option><option>下周</option></select>';
+  h+='<div class="mbtns"><button class="bp" onclick="cbk()">确认预约</button><button class="bs" onclick="cmodal()">取消</button></div>';
+  document.getElementById('mcontent').innerHTML=h;
+  document.getElementById('modal').style.display='flex';
+}
+
+function cbk(){
+  document.getElementById('mcontent').innerHTML='<div style="text-align:center;padding:20px 0"><div style="font-size:48px;margin-bottom:12px">✅</div><div class="mtt" style="text-align:center">预约成功</div><div style="font-size:13px;color:var(--t2);margin-top:8px;line-height:1.5">专家将于48小时内完成访谈<br>结果自动整合入数据报告</div><button class="bp" style="margin-top:20px;width:100%;border-radius:12px;padding:12px" onclick="cmodal()">完成</button></div>';
+}
+
+function cmodal(e){if(!e||e.target===document.getElementById('modal'))document.getElementById('modal').style.display='none';}
+
+function toast2(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';
+  setTimeout(function(){t.style.opacity='0';},2400);
+}
+</script>
+</body>
+</html>
